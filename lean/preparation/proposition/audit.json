@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guard excludes zero, whose natural-number up step would stay at zero. The smallest allowed starting point is one.",
+      "clause": "positive-start",
+      "conclusion": "The starting point is the first term of the tail. Each subsequent term also stays in P because the up step increases every positive integer.",
+      "definitions": "The paper defines N as {1, 2, 3, ...} on page 1. The manuscript writes P for this set, which Lean represents by 0 < x in its natural-number type.",
+      "dependencies": "The domain follows from the end of page 1 and Definition 1.1 on page 2. The closure of the domain follows from U(x) > x for positive x.",
+      "hypotheses": "The guard 0 < x applies to the witness before any iterate is tested. There is no lower bound on x beyond positivity.",
+      "nonvacuity": "The positive domain contains one and all larger natural numbers. The index-zero and later residue tests still apply to each eligible witness.",
+      "quantifiers": "The target chooses one x from the positive integers. The existential precedes the universal quantifier over iteration times.",
+      "scope_and_credit": "The positive-vertex convention is Vasilyev’s. The symbol P makes his convention explicit when the Lean carrier also includes zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x = 1 the two formulas both yield 2, and at x = 2 both yield 3. The parity identity covers odd and even inputs.",
+      "clause": "up-step",
+      "conclusion": "For positive x, the result is x plus the ceiling of x/2, so the up step remains positive and increases strictly.",
+      "definitions": "For an integer a, the floor of (a+1)/2 equals the ceiling of a/2. Applying this with a = 3x identifies Lean natural division with the paper’s U.",
+      "dependencies": "Definition 1.1 and the parity formulas immediately following it justify the arithmetic; the Lean definition uses Nat operations.",
+      "hypotheses": "The arithmetic formula applies in particular on every positive input. Lean also extends the function to zero, which is unreachable from an eligible witness.",
+      "nonvacuity": "The up step therefore defines all successive positive terms for each admissible witness, including those whose orbit meets the forbidden class.",
+      "quantifiers": "Definition 1.1 assigns the up step to each positive integer, and all iterations use the same function.",
+      "scope_and_credit": "The ceiling step comes from Vasilyev’s Definition 1.1. The manuscript also gives D for the piecewise T_S interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the point tested is x. A witness may start at a chain root or later on that chain.",
+      "clause": "full-chain-tail",
+      "conclusion": "Membership of all indexed terms in the fixed set means that the entire chain tail from x is contained in that set.",
+      "definitions": "Section 3.2 defines the tail starting at x by the list beginning with x, U(x), U²(x). Lean uses function iteration in U^[n] x.",
+      "dependencies": "Section 3.2 on page 10 supplies the chain partition and tail definition. Proposition 3.3(a) gives the equivalent increasing T_S orbit.",
+      "hypotheses": "The paper places each positive x on a unique chain. Its root has residue one modulo three, and its depth may be any nonnegative integer.",
+      "nonvacuity": "Every witness has a time-zero term, and later terms are defined for every n. The universal test therefore cannot hold by an empty index domain.",
+      "quantifiers": "For the chosen x, the universal index includes every n ≥ 0. This is the entire forward orbit from that vertex.",
+      "scope_and_credit": "The chain and tail are Vasilyev’s terminology. The chosen x denotes an arbitrary starting vertex on its chain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first excluded integer is 3, followed by 7 and 11. Positive multiples of four are admitted, and zero itself is outside P.",
+      "clause": "fixed-excluded-residue",
+      "conclusion": "A term passes exactly when its remainder modulo four is zero, one or two. All terms must pass for the tail to lie in S.",
+      "definitions": "For positive y, y belongs to 4P−1 exactly when y has natural remainder 3 modulo 4. Taking the complement yields the Lean inequality.",
+      "dependencies": "Question 7.11 specifies the set. Euclidean division by four identifies its omitted residue class, and positivity follows from Definition 1.1.",
+      "hypotheses": "The set S is fixed by the original question. Each tested y = Uⁿ(x) is positive because the up step preserves positivity.",
+      "nonvacuity": "The set admits 1 and 2 but excludes U²(1) = 3, so individual admissions and a finite admissible prefix leave a substantive universal obligation.",
+      "quantifiers": "The remainder exclusion applies to every term in the chosen tail, including its first member.",
+      "scope_and_credit": "The complement appearing in Vasilyev’s Question 7.11 is the set formalized here. The nearby Proposition 5.13 uses this same set in a conditional result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index-zero test applies immediately to x and the index range has no upper cutoff. No starting vertex is forced to be a root.",
+      "clause": "existence-over-all-iterates",
+      "conclusion": "A proof establishes that such a tail exists. A refutation establishes that every positive start has some nonnegative iterate with remainder three.",
+      "definitions": "The fixed proposition combines the up step, its forward iterates and the modulo-four membership test for a chain tail.",
+      "dependencies": "Question 7.11, Definition 1.1 and §3.2 fix the proposition. Proposition 3.3(a) identifies the equivalent strictly increasing orbit statement.",
+      "hypotheses": "No premise about a Mahler Z-number is assumed. Choosing a positive starting vertex is the only witness restriction beyond the complete residue test.",
+      "nonvacuity": "The test fails for x = 3 at time zero and for x = 1 at time two. The existential remains a claim about a single witness passing every time.",
+      "quantifiers": "The quantifier order is one existential positive start, followed by a universal quantifier over natural iterate indices using that same start.",
+      "scope_and_credit": "Vasilyev posed the question and proved the Z-number implication in Proposition 5.13. Corollary 5.14 expresses its contrapositive and is the cited result on page 27.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3a1493fc2d3ec2a77ab9075843f4fc6ded84cdd42cb215a5e1d3af84bada4fd1",
+  "repository": "lean4human/L4H-20261210-133622-EC39-VasilyevChainTailAvoidsThreeModFour",
+  "reviewer_operation": "site-review-7POSyWeNpAxux5raHjPhr3Cs07MrLpWUtv_V-KJJOzw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The reviewer compared the full Question 7.11 on page 33, the domain on page 1, Definition 1.1 on page 2 and the chain-tail definition on page 10 to the frozen manuscript and Lean target. Writing P for the paper’s positive integers, each chain tail from x is the collection of Uⁿ(x) for n ≥ 0, and its containment in P minus (4P−1) is exactly the pointwise Lean remainder inequality. This accounts for the positive witness, the fixed map and set, the full iteration range including zero and the existential conclusion. Proposition 3.3(a) proves the contextual increasing-orbit equivalence. The last sentence of Question 7.11 points to Corollary 5.14 as a consequence of a negative answer, so the Z-number implication supplies contextual credit.",
+  "source_digest": "33b3e846db077d4fbeabaaea26565e954cc9af92f1780285b21c6dd8fbbc6c17",
+  "target_id": "proposition"
+}

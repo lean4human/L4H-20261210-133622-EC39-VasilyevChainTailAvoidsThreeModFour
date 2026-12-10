@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P=\\{1,2,3,\\ldots\\}$ be the positive integers.",
+      "id": "positive-start",
+      "lean_fragment": "∃ x : ℕ, 0 < x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "U(x)=\\left\\lceil\\frac{3x}{2}\\right\\rceil=\\left\\lfloor\\frac{3x+1}{2}\\right\\rfloor",
+      "id": "up-step",
+      "lean_fragment": "def VasilyevQuestion711.U (x : ℕ) : ℕ := (3 * x + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any $x\\in P$, the tail beginning at $x$ is the set\n$$\\{U^n(x)\\mid n\\ge 0\\}.$$",
+      "id": "full-chain-tail",
+      "lean_fragment": "∀ n : ℕ, (VasilyevQuestion711.U^[n] x) % 4 ≠ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the set $S=P\\setminus(4P-1)=\\{m\\in P\\mid m\\not\\equiv 3\\pmod{4}\\}$ contain a tail of a chain?",
+      "id": "fixed-excluded-residue",
+      "lean_fragment": "(VasilyevQuestion711.U^[n] x) % 4 ≠ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\exists x\\in P\\ \\forall n\\in\\mathbb{Z}_{\\ge 0},\\qquad U^n(x)\\not\\equiv 3\\pmod{4}.$$",
+      "id": "existence-over-all-iterates",
+      "lean_fragment": "∃ x : ℕ, 0 < x ∧ ∀ n : ℕ, (VasilyevQuestion711.U^[n] x) % 4 ≠ 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-71bb6407e00a865e2d5824a779df4e0fa2401978",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the fixed-set question as existence of a positive integer whose entire forward orbit under the up step avoids remainder three modulo four, starting at iterate zero.",
+      "credit": "Oleg Vasilyev posed Question 7.11 in arXiv:2611.20344v2 and established the increasing-orbit equivalence and the implication from the existence of a Mahler Z-number. Kurt Mahler posed the Z-number existence question in 1968.",
+      "motivation": "Vasilyev asks whether a particular periodic set contains an entire chain tail. Proposition 3.3(a) connects the question to a strictly increasing orbit. Corollary 5.14 connects a negative answer to nonexistence of Mahler Z-numbers.",
+      "statement": "Does the set $S=P\\setminus(4P-1)=\\{m\\in P\\mid m\\not\\equiv 3\\pmod{4}\\}$ contain a tail of a chain? Equivalently, does there exist a positive integer starting point whose iterates under the up step $U$ all avoid the residue class $3$ modulo $4$?\n$$\\exists x\\in P\\ \\forall n\\in\\mathbb{Z}_{\\ge 0},\\qquad U^n(x)\\not\\equiv 3\\pmod{4}.$$",
+      "title": "Vasilyev’s Question 7.11 on chain tails avoiding 3 modulo 4"
+    },
+    "zh": {
+      "contribution": "Lean 以一个正整数起点和全体自然数迭代次数表达固定集合的链尾存在性。从第零次迭代起，每个上升步迭代值的模四余数都须避开三。",
+      "credit": "Oleg Vasilyev 在 arXiv:2611.20344v2 提出问题 7.11，并证明严格递增轨道的等价表述与 Z-数存在所给出的蕴含。Z-数存在问题由 Kurt Mahler 于 1968 年提出。",
+      "motivation": "瓦西里耶夫问一个固定周期集合是否包含整条链尾。命题 3.3(a) 将它化为严格递增轨道的存在问题，推论 5.14 又将否定答案与 Mahler Z-数的不存在性联系起来。",
+      "statement": "集合 $S=P\\setminus(4P-1)=\\{m\\in P\\mid m\\not\\equiv 3\\pmod{4}\\}$ 是否包含某条链的尾部？等价地，是否存在正整数起点，使上升步 $U$ 的每一次迭代均避开模 $4$ 余数为 $3$ 的剩余类？\n$$\\exists x\\in P\\ \\forall n\\in\\mathbb{Z}_{\\ge 0},\\qquad U^n(x)\\not\\equiv 3\\pmod{4}.$$",
+      "title": "避开模 4 余数 3 的链尾是否存在（瓦西里耶夫问题 7.11）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-133622-EC39-VasilyevChainTailAvoidsThreeModFour",
+  "review_scope": {
+    "boundary_cases": "At index zero the iterate is the identity and the witness itself must avoid remainder three. The input zero is excluded. At input one the Lean up step yields two, as does the paper’s ceiling.",
+    "correspondence": {
+      "conclusion": "The positive proposition requires the whole tail to be contained in the fixed set. One witness must satisfy the remainder inequality at every iteration, starting at time zero.",
+      "correspondence": "Lean natural-number division computes the floor of (3x+1)/2, which equals the ceiling of 3x/2 by parity. The Lean positive guard, function iterate and natural-number remainder implement the domain, all terms of the tail and membership in the fixed set.",
+      "definitions": "The paper uses N for the positive integers. The manuscript calls this domain P. Definition 1.1 gives the ceiling up step and §3.2 defines the tail as the entire forward U-orbit from the chosen positive vertex.",
+      "hypotheses": "The witness is any positive integer and the orbit index is any nonnegative integer. The set is fixed by its remainder condition and the starting point may be any vertex of a chain.",
+      "reviewer": "site-review-7POSyWeNpAxux5raHjPhr3Cs07MrLpWUtv_V-KJJOzw",
+      "scope": "This is the fixed-set question posed by Oleg Vasilyev in Question 7.11, with Proposition 3.3(a) giving the orbit equivalence. Proposition 5.13 and Corollary 5.14 give conditional results relating it to Mahler’s separate real-number existence question.",
+      "source_statement": "Question 7.11 on page 33 asks whether the complement of 4N−1 in the positive integers contains a tail of a chain. Section 5.5 on page 27 restates the negative case in terms of increasing orbits."
+    },
+    "dependencies": "Definition 1.1 and §3.2 define the target objects. Proposition 3.3(a) supports the manuscript’s increasing-orbit equivalence. The Lean expression uses natural arithmetic and Function.iterate notation.",
+    "domains": "The witness ranges over natural numbers restricted by 0 < x, and the iterate index ranges over all natural numbers. The up step takes positive inputs to strictly greater positive outputs.",
+    "nonvacuity": "Positive numbers and legal individual starting residues exist. The universally quantified index includes zero and extends through arbitrarily large values, so an admissible start or a finite run leaves the full existence claim undecided.",
+    "preparer": "site-publication-71bb6407e00a865e2d5824a779df4e0fa2401978",
+    "reviewer": "site-review-7POSyWeNpAxux5raHjPhr3Cs07MrLpWUtv_V-KJJOzw",
+    "source_sha256": "33b3e846db077d4fbeabaaea26565e954cc9af92f1780285b21c6dd8fbbc6c17",
+    "target_digest": "2e104b5eda23d8026c3577321967274e3a2dd5d2bee74bc31bce584150292c67"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oleg Vasilyev"
+    ],
+    "locator": "§7, Question 7.11 under “Typical and periodic sets,” printed and PDF p. 33. The reference to Theorem 5.14 points to Corollary 5.14 in §5.5, p. 27.",
+    "path": "README.md",
+    "prior_credit": "Oleg Vasilyev posed Question 7.11, characterized chain tails by strictly increasing orbits in Proposition 3.3(a), and proved in Proposition 5.13 that existence of a Mahler Z-number implies an affirmative answer. Corollary 5.14 states the contrapositive. These implications leave Question 7.11 open in the cited version.",
+    "revision": "71bb6407e00a865e2d5824a779df4e0fa2401978",
+    "sha256": "33b3e846db077d4fbeabaaea26565e954cc9af92f1780285b21c6dd8fbbc6c17"
+  },
+  "source_digest": "33b3e846db077d4fbeabaaea26565e954cc9af92f1780285b21c6dd8fbbc6c17",
+  "sources": {
+    "README.md": {
+      "sha256": "33b3e846db077d4fbeabaaea26565e954cc9af92f1780285b21c6dd8fbbc6c17"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Dynamics.PeriodicPts.Defs\n\nopen scoped Function\n\n/-- Vasilyev's up step on positive integers, expressed using natural division. -/\ndef VasilyevQuestion711.U (x : ℕ) : ℕ := (3 * x + 1) / 2\n\n/-- Question 7.11 of arXiv:2611.20344v2. The entire tail from a positive\n    starting point avoids the residue class 3 modulo 4, including time zero. -/\ndef wishpool_target_prop : Prop :=\n  ∃ x : ℕ, 0 < x ∧ ∀ n : ℕ, (VasilyevQuestion711.U^[n] x) % 4 ≠ 3\n",
+    "state": "preparing",
+    "target_digest": "2e104b5eda23d8026c3577321967274e3a2dd5d2bee74bc31bce584150292c67"
+  },
+  "target_id": "proposition"
+}
