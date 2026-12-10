@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-133622-EC39-VasilyevChainTailAvoidsThreeModFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the set $S=P\\setminus(4P-1)=\\{m\\in P\\mid m\\not\\equiv 3\\pmod{4}\\}$ contain a tail of a chain? Equivalently, does there exist a positive integer starting point whose iterates under the up step $U$ all avoid the residue class $3$ modulo $4$?\n$$\\exists x\\in P\\ \\forall n\\in\\mathbb{Z}_{\\ge 0},\\qquad U^n(x)\\not\\equiv 3\\pmod{4}.$$",
+          "title": "Vasilyev’s Question 7.11 on chain tails avoiding 3 modulo 4",
+          "value": "The question links the integer dynamics of the map $x\\mapsto\\lceil 3x/2\\rceil$ to Mahler’s Z-number problem. Here a Z-number is a real $\\xi>0$ satisfying $0\\le\\{\\xi(3/2)^n\\}<1/2$ for every integer $n\\ge 0$, where braces denote fractional part. A negative answer to Question 7.11 would exclude all Z-numbers by Corollary 5.14. The discussion following that corollary shows that an affirmative answer would yield a real $\\xi>0$ with $0<\\{\\xi(3/2)^n\\}\\le 3/5$ for every integer $n\\ge 0$."
+        },
+        "zh": {
+          "statement": "集合 $S=P\\setminus(4P-1)=\\{m\\in P\\mid m\\not\\equiv 3\\pmod{4}\\}$ 是否包含某条链的尾部？等价地，是否存在正整数起点，使上升步 $U$ 的每一次迭代均避开模 $4$ 余数为 $3$ 的剩余类？\n$$\\exists x\\in P\\ \\forall n\\in\\mathbb{Z}_{\\ge 0},\\qquad U^n(x)\\not\\equiv 3\\pmod{4}.$$",
+          "title": "避开模 4 余数 3 的链尾是否存在（瓦西里耶夫问题 7.11）",
+          "value": "本题把整数映射 $x\\mapsto\\lceil 3x/2\\rceil$ 的动力学与 Mahler Z-数问题联系起来。Z-数是满足对每个整数 $n\\ge 0$ 均有 $0\\le\\{\\xi(3/2)^n\\}<1/2$ 的实数 $\\xi>0$，其中花括号表示小数部分。由推论 5.14，若本题答案为否，则可排除所有 Z-数。推论后的一段还给出，若本题答案为是，则存在实数 $\\xi>0$，使每个整数 $n\\ge 0$ 均满足 $0<\\{\\xi(3/2)^n\\}\\le 3/5$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Oleg Vasilyev"
+        ],
+        "locator": "§7, Question 7.11 under “Typical and periodic sets,” printed and PDF p. 33. The reference to Theorem 5.14 points to Corollary 5.14 in §5.5, p. 27.",
+        "path": "README.md",
+        "prior_credit": "Oleg Vasilyev posed Question 7.11, characterized chain tails by strictly increasing orbits in Proposition 3.3(a), and proved in Proposition 5.13 that existence of a Mahler Z-number implies an affirmative answer. Corollary 5.14 states the contrapositive. These implications leave Question 7.11 open in the cited version.",
+        "revision": "71bb6407e00a865e2d5824a779df4e0fa2401978",
+        "sha256": "33b3e846db077d4fbeabaaea26565e954cc9af92f1780285b21c6dd8fbbc6c17"
+      },
+      "state": "preparing",
+      "target_digest": "2e104b5eda23d8026c3577321967274e3a2dd5d2bee74bc31bce584150292c67"
+    }
+  }
 }
