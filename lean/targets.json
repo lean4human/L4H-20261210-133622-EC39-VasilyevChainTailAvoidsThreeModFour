@@ -24,6 +24,30 @@
           "value": "本题把整数映射 $x\\mapsto\\lceil 3x/2\\rceil$ 的动力学与 Mahler Z-数问题联系起来。Z-数是满足对每个整数 $n\\ge 0$ 均有 $0\\le\\{\\xi(3/2)^n\\}<1/2$ 的实数 $\\xi>0$，其中花括号表示小数部分。由推论 5.14，若本题答案为否，则可排除所有 Z-数。推论后的一段还给出，若本题答案为是，则存在实数 $\\xi>0$，使每个整数 $n\\ge 0$ 均满足 $0<\\{\\xi(3/2)^n\\}\\le 3/5$。"
         }
       },
+      "review": {
+        "boundary_cases": "At index zero the iterate is the identity and the witness itself must avoid remainder three. The input zero is excluded. At input one the Lean up step yields two, as does the paper’s ceiling.",
+        "correspondence": {
+          "conclusion": "The positive proposition requires the whole tail to be contained in the fixed set. One witness must satisfy the remainder inequality at every iteration, starting at time zero.",
+          "correspondence": "Lean natural-number division computes the floor of (3x+1)/2, which equals the ceiling of 3x/2 by parity. The Lean positive guard, function iterate and natural-number remainder implement the domain, all terms of the tail and membership in the fixed set.",
+          "definitions": "The paper uses N for the positive integers. The manuscript calls this domain P. Definition 1.1 gives the ceiling up step and §3.2 defines the tail as the entire forward U-orbit from the chosen positive vertex.",
+          "hypotheses": "The witness is any positive integer and the orbit index is any nonnegative integer. The set is fixed by its remainder condition and the starting point may be any vertex of a chain.",
+          "reviewer": "site-review-7POSyWeNpAxux5raHjPhr3Cs07MrLpWUtv_V-KJJOzw",
+          "scope": "This is the fixed-set question posed by Oleg Vasilyev in Question 7.11, with Proposition 3.3(a) giving the orbit equivalence. Proposition 5.13 and Corollary 5.14 give conditional results relating it to Mahler’s separate real-number existence question.",
+          "source_statement": "Question 7.11 on page 33 asks whether the complement of 4N−1 in the positive integers contains a tail of a chain. Section 5.5 on page 27 restates the negative case in terms of increasing orbits."
+        },
+        "dependencies": "Definition 1.1 and §3.2 define the target objects. Proposition 3.3(a) supports the manuscript’s increasing-orbit equivalence. The Lean expression uses natural arithmetic and Function.iterate notation.",
+        "domains": "The witness ranges over natural numbers restricted by 0 < x, and the iterate index ranges over all natural numbers. The up step takes positive inputs to strictly greater positive outputs.",
+        "evidence": {
+          "audit_sha256": "72e11d8b0277f769974a9be8a857765fb5ad5f06798b0cddabc9c6c5bb3b8ba8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3a1493fc2d3ec2a77ab9075843f4fc6ded84cdd42cb215a5e1d3af84bada4fd1"
+        },
+        "nonvacuity": "Positive numbers and legal individual starting residues exist. The universally quantified index includes zero and extends through arbitrarily large values, so an admissible start or a finite run leaves the full existence claim undecided.",
+        "preparer": "site-publication-71bb6407e00a865e2d5824a779df4e0fa2401978",
+        "reviewer": "site-review-7POSyWeNpAxux5raHjPhr3Cs07MrLpWUtv_V-KJJOzw",
+        "source_sha256": "33b3e846db077d4fbeabaaea26565e954cc9af92f1780285b21c6dd8fbbc6c17",
+        "target_digest": "2e104b5eda23d8026c3577321967274e3a2dd5d2bee74bc31bce584150292c67"
+      },
       "source": {
         "authors": [
           "Oleg Vasilyev"
@@ -34,7 +58,7 @@
         "revision": "71bb6407e00a865e2d5824a779df4e0fa2401978",
         "sha256": "33b3e846db077d4fbeabaaea26565e954cc9af92f1780285b21c6dd8fbbc6c17"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2e104b5eda23d8026c3577321967274e3a2dd5d2bee74bc31bce584150292c67"
     }
   }
